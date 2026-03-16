@@ -14,12 +14,6 @@ export function AddLaunncherPage(){
     async function handleSubmit(e){
         e.preventDefault()
         const data = {city, rocketType, latitude, longitude, name}
-        // formData.append("city", "city")
-        // formData.append("rocketType", rocketType)
-        // formData.append("latitude", latitude)
-        // formData.append("longitude", longitude)
-        // formData.append("name", name)
-        // console.log(formData);
         setIsLoading(true)
         const created = await createLauncher(data)
         setIsLoading(false)
@@ -38,6 +32,7 @@ export function AddLaunncherPage(){
 
     return(
         <div className="page">
+            <h2>create page</h2>
             <form className="form" onSubmit={handleSubmit}>
                 <label>city: <input type="text" defaultValue={city} onChange={(e) => {setCity(e.target.value)}}/></label>
                 <label>rocketType: 
