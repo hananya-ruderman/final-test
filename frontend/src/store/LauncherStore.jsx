@@ -1,20 +1,20 @@
 import {create} from 'zustand'
-import { fetchLaunchers } from '../api/launchersApi.js'
-import {presist} from 'zustand/middleware'
+import { fetchLaunchersApi, createLaunchersApi} from '../api/launchersApi.js'
 
-export const useLauncherStore = create(presist((set) => ({
+export const useLauncherStore = create((set) => ({
     launchers: null,
 
 
     getLaunchers: async ()=> {
-        const data = await fetchLaunchers()
+        const data = await fetchLaunchersApi()
         set({
             launchers: data
         })
+    },
+
+    createLauncher: async (data)=> {
+        const created = await createLaunchersApi(data)
     }
 
-    })),
-    {
-        name: "launchersStorage"
-    }
-    )
+    }))
+   
