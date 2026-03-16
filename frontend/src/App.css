@@ -64,6 +64,13 @@ p {
   padding: 4rem;
 }
 
+.loading{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10rem;
+}
+
 label{
   display: flex;
   flex-direction: column;

@@ -2,18 +2,9 @@ import { useEffect } from "react";
 import { useState } from "react"
 
 export function Table({data}){
-    // // const [dataT, setDataT] = useState(data)
-    // // // console.log(data);
-    // useEffect(()=>{
-    //     setDataT(data)
-    // },[])
+   
     if (!data) return <p>no launchers has been inserted yet</p>
-    
-    // if (typeof data === "object"){
-    //     let dataArr = []
-    //     dataArr.push(dataT)
-    //     setDataT(dataArr)
-    // }
+   
     
     const columns = Object.keys(data[0])
     return (

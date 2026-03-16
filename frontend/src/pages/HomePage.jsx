@@ -32,7 +32,7 @@ export function HomePage(){
 
     if (isLoading){
         return(
-            <div>
+            <div className="loading">
                 <p>
                     loading...
                 </p>
