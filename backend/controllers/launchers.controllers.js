@@ -11,7 +11,6 @@ export async function getAllLaunchers(req, res){
 export async function getLauncher(){}
 
 export async function addLauncher(req, res){
-    console.log(req.body);
     const {city, rocketType, latitude, longitude, name} = req.body
     
     if (!city || !rocketType || !latitude || !longitude || !name){
