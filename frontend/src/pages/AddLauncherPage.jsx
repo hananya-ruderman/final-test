@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useLauncherStore } from "../store/LauncherStore";
+import { Navbar } from "../components/Navbar";
+
 
 export function AddLaunncherPage(){
     const createLauncher = useLauncherStore(s => s.createLauncher)
@@ -33,6 +35,7 @@ export function AddLaunncherPage(){
     return(
         <div className="page">
             <h2>create page</h2>
+            <Navbar/>
             <form className="form" onSubmit={handleSubmit}>
                 <label>city: <input type="text" defaultValue={city} onChange={(e) => {setCity(e.target.value)}}/></label>
                 <label>rocketType: 

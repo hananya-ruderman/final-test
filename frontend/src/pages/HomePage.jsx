@@ -3,6 +3,7 @@ import { useLauncherStore } from "../store/LauncherStore";
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Table } from "../components/Table";
+import { Navbar } from "../components/Navbar";
 
 export function HomePage(){
     const navigate = useNavigate()
@@ -20,14 +21,7 @@ export function HomePage(){
         setIsLoading(false)
     },[])
     
-    function handleAdd(){
-        navigate('/addLauncher')
-    }
-
-    
-    function handleDetails(e){
-        navigate('/launcherDetails')
-    }
+   
 
 
     if (isLoading){
@@ -43,12 +37,9 @@ export function HomePage(){
     return (
         <div className="page">
             <h1>Home Page</h1>
-            <nav className="nav">
-                <button onClick={handleAdd}>add launcher</button>
-                <button onClick={handleDetails}>details</button>
-                {/* <input type="text" placeholder="city" onChange={handleCity}/>
-                <input type="text" placeholder="launcher type" onChange={handleType}/> */}
-            </nav>
+                <Navbar/>
+
+            
             <h2>Launchers List</h2>
             <main>
                <Table data={launchers}/>

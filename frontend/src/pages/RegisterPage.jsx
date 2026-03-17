@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useUsersStore } from "../store/usersStore";
+import { Navbar } from "../components/Navbar";
+
 
 export function RegisterPsge(){
     const createUser = useUsersStore(s => s.createUser)
@@ -32,6 +34,8 @@ export function RegisterPsge(){
     return(
          <div className="page">
             <h2>create page</h2>
+            <Navbar/>
+
             <form className="form" onSubmit={handleSubmit}>
                 <label>username: <input type="text" defaultValue={username} onChange={(e) => {setUsername(e.target.value)}}/></label>
                 <label>password: <input type="text" defaultValue={password} onChange={(e) => {setPassword(e.target.value)}}/></label>

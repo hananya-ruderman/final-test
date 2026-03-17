@@ -2,6 +2,8 @@ import { useNavigate } from "react-router"
 import { Table } from "../components/Table"
 import { useState } from "react"
 import { useLauncherStore } from "../store/LauncherStore"
+import { Navbar } from "../components/Navbar";
+
 
 export function LauncherDetailsPage(){
     const launchers = useLauncherStore(s => s.launchers)
@@ -24,11 +26,13 @@ export function LauncherDetailsPage(){
     
     const navigate = useNavigate()
     function handleBack(){
-        navigate('/')
+        navigate('/homePage')
     }
 
     return(
         <div className="page">
+            <Navbar/>
+
             <input type="text" placeholder="city" />
             <input type="text" placeholder="launcher type" />
             <Table data={data}/>
