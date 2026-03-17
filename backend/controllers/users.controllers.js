@@ -1,4 +1,4 @@
-import { createNewUser, userLogin } from "../services/users.services.js"
+import { createNewUser, deleteOneUser, userLogin } from "../services/users.services.js"
 
 export async function createUser(req, res){
     const {username, password, email, user_type} = req.body
@@ -17,7 +17,19 @@ export async function createUser(req, res){
 
 
 export async function updateUser(){}
-export async function deleteUser(){}
+export async function deleteUser(req, res){
+    const {id} = req.params
+    if (!id){
+        return res.status(400).json({error: "all fields must be filled"})
+
+    }
+    try {
+        const deleted = await deleteOneUser(id)
+        res.status(204).json({deleted})
+    } catch (error) {
+        throw error
+    }
+}
 
 export async function loginUser(req, res){
     const {username, password} = req.body

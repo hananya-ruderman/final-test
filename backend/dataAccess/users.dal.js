@@ -15,7 +15,12 @@ export async function updateUserDB(data){
     const user = await collection.updateOne({password}, {$set: {last_login}})
     return user
 }
-export async function deleteUserDB(){}
+export async function deleteUserDB(id){
+    const db = getDB()
+    const collection = db.collection('users')
+    const user = await collection.deleteOne({_id: new ObjectId(id)})
+    return user
+}
 export async function loginUserDB(){}
 
 export async function getUserDB(filter){

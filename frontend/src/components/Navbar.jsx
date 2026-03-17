@@ -1,4 +1,4 @@
-import { Children } from 'react';
+import { Children, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { useUsersStore } from '../store/usersStore';
 
@@ -7,6 +7,9 @@ export function Navbar(){
     const logOut = useUsersStore(s=> s.logOut)
     const getCurrentUser = useUsersStore(s=> s.getCurrentUser)
     const currentUser = useUsersStore(s=> s.currentUser)
+    const eventAccur = useUsersStore(s=> s.eventAccur)
+    const deleteUser = useUsersStore(s=> s.deleteUser)
+    const [user, setUser] = useState()
 
     const admin = currentUser?.user_type === "admin"
     const intelegent = currentUser?.user_type === "intelegent"
@@ -27,9 +30,18 @@ export function Navbar(){
         navigate('/addLauncher')
     }
 
+    function handleChange(e){
+        const {value} = e.target
+        setUser(value)
+    }
+
     
-    function handleDetails(e){
+    function handleDetails(){
         navigate('/launcherDetails')
+    }
+
+    async function handleDelete(){
+        const user = await deleteUser(user)
     }
 
     return (
@@ -40,6 +52,8 @@ export function Navbar(){
             <button type='link' onClick={handleProfile}>profile</button>
             <button disabled={!admin || !intelegent} onClick={handleAdd}>add launcher</button>
             <button disabled={!currentUser} onClick={handleDetails}>details</button>
+            <button disabled={!admin} onClick={handleDelete}>delete user</button>
+            <input disabled={!admin} onChange={handleChange} placeholder='enter user id'/>
         </nav>
     )
 }

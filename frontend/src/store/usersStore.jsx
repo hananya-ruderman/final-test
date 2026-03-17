@@ -1,9 +1,10 @@
 import {create} from 'zustand'
-import { fetchUserApi, createUserApi, loginUserApi} from '../api/usersApi.js'
+import { fetchUserApi, createUserApi, loginUserApi, deleteUserApi} from '../api/usersApi.js'
 
 export const useUsersStore = create((set) => ({
     users: null,
     currentUser: null,
+    eventAccur: false,
 
     getUsers: async ()=> {
         const data = await fetchUserApi()
@@ -40,6 +41,12 @@ export const useUsersStore = create((set) => ({
 
     createUser: async (data)=> {
         const created = await createUserApi(data)
+    },
+    deleteUser: async (data)=> {
+        const created = await deleteUserApi(data)
+        set({
+            eventAccur: false
+        })
     }
 
     }))

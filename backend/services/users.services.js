@@ -1,4 +1,4 @@
-import { createUserDB, getUserDB, updateUserDB } from "../dataAccess/users.dal.js"
+import { createUserDB, deleteUserDB, getUserDB, updateUserDB } from "../dataAccess/users.dal.js"
 import jwt from 'jsonwebtoken'
 
 export async function createNewUser(data){
@@ -18,7 +18,15 @@ export async function createNewUser(data){
     }
 }
 export async function updateOneUser(){}
-export async function deleteOneUser(){}
+export async function deleteOneUser(data){
+    try {
+        const user = await deleteUserDB(data)
+        return user
+    } catch (error) {
+        throw error
+    }
+
+}
 export async function userLogin(userData){
     try {
         const user = await getUserDB(userData)
